@@ -1,0 +1,45 @@
+# Worked example of a filtered task export
+
+This fictional example follows the [workflow index](../AGENTS.md#workflow-index). Issue numbers, branches, and test results below are illustrative.
+
+## Requirements and use case
+
+**US-001 · Share a status snapshot**
+
+State is accepted. As a project coordinator, I want to export the filtered task list so I can share a snapshot of the tasks that matter to my audience.
+
+Acceptance criteria
+
+1. The export contains exactly the rows matching the active filters, including matches across pages.
+2. Export is unavailable when there are no matching rows, and the view explains why.
+
+**UC-001 · Export matching tasks**
+
+The coordinator can view a list of tasks and applies one or more filters. The system updates the list and shows the match count. The coordinator selects **Export**, and the system downloads a CSV containing matching tasks. When the count is zero, the system disables **Export** and shows “No matching tasks to export.”
+
+## Roadmap and issue
+
+Put **Share a filtered task snapshot** in **Now** and link US-001 and UC-001. Split it into two tickets. Ticket #12 reuses the task-list filter for CSV export. Ticket #13 connects the export control and handles the empty state. Use an epic issue if the team needs one place to track the integrated outcome.
+
+| Issue | Initial state | Deliverable and verification |
+| --- | --- | --- |
+| #12 | `ready` | Export only matching rows across pages. Verify with a fixture containing both matching and excluded rows. |
+| #13 | `blocked` by #12 | Wire the **Export** control and explain the no-results state. Verify a download for matching rows and a disabled action when none match. |
+
+A short decision record links US-001 and #12 and explains why the export reuses the existing filtering logic. The decision keeps list and export results consistent as filters evolve.
+
+## Implementation and recovery
+
+A worker claims #12, changes its label to `in-progress`, and records the branch `issue-12-filtered-export` in a comment. The issue identifies `main` as the intended landing branch. The worker implements the export and leaves a handoff when the session ends.
+
+> Export uses the shared filter. The single-page fixture passed. Code and test changes are committed on the task branch. Next, add the across-pages fixture and rerun the export tests.
+
+A second agent reads #12 and that comment, checks the assignee and branch, inspects the working tree and the last commit, and compares the recorded result with the criteria. With ownership confirmed, the agent adds the across-pages fixture and completes verification. #13 stays blocked until #12 lands.
+
+## Verification, review, and close-out
+
+For #12, the recorded fixture test confirms that all matching rows appear across pages, with no excluded rows. The test compares the full set of exported task IDs with the expected set. The worker opens PR #21 with `Refs #12` and links the results.
+
+The ticket requires an owner to review the CSV contract. While that approval is pending, #12 stays open with `in-progress`; the PR names the next reviewer. The reviewer checks that the same filter logic drives both views and approves the PR. Once #21 lands, the worker posts the merged PR and verification in #12, removes the status label, and closes the issue. The planner then moves #13 from `blocked` to `ready`.
+
+The #13 worker verifies a successful download and the zero-results case in the interface. After its change lands and #13 closes, the planner confirms the full UC-001 flow and records delivery in the roadmap update. See [testing](../docs/workflows/testing.md) and [code review](../docs/workflows/code-review.md).
