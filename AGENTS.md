@@ -5,6 +5,7 @@ Read the user's request and use the workflow index to choose the next step. Foll
 - Use [Requirements](docs/REQUIREMENTS.md) for product intent, [Use Cases](docs/USE_CASES.md) for interaction flows, and [Roadmap](ROADMAP.md) for outcome order. Use the live GitHub issue and its comments for the current assignment, status, and evidence.
 - Before editing, check the branch, working tree, issue ownership, and unresolved dependencies. Preserve unrelated changes. Raise conflicts between the issue and accepted requirements with the issue owner before changing scope.
 - Work one actionable issue at a time. When picking up interrupted work, use the [resume procedure](docs/workflows/implementation.md#resume-interrupted-work).
+- For changes entering a shared development or release branch, open a PR with verification evidence. Use the [pilot review workflow](docs/workflows/code-review.md) to hand off to a human reviewer and an authorized repository owner.
 - Record only durable updates in shared records. Put lasting design rationale in a [decision record](docs/templates/decision.md) and link it from the issue.
 
 ## Workflow index
