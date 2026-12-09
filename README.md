@@ -25,6 +25,8 @@ Ask an agent to inspect your repository instructions, planning docs, tracker, an
 
 Keep authoritative records in their current homes and link to them. Where a team already uses equivalent issue statuses, handoffs, or review rules, map those conventions in the issue and review playbooks.
 
+This template uses GitHub Issues and requirements stored in the repository. `AGENTS.md` routes reviews to the reusable skill, which looks up requirements through the [source registry](.agents/review-sources.yaml). A consuming repository can configure its own sources and read them through authorized tools or MCP connections. The [example registry](examples/review-sources.example.yaml) and [worked review](examples/requirements-aware-review.md) illustrate an optional Jira and Confluence setup using fictional data.
+
 Maintain the playbooks through normal pull requests. For routine Markdown conflicts, have an agent reconcile both edits, check the links and instructions, and summarize the resolution for review. If the edits disagree on a team rule and the intended rule is unclear, have the reviewer settle it in the PR.
 
 ## Find your starting point

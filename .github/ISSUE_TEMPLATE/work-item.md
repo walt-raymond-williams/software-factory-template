@@ -24,4 +24,4 @@ List prerequisites, the intended landing branch, and the owner and timing of any
 
 ## Verification
 
-List the commands or scenarios that will establish completion. Identify checks reserved for later integration or cutover and link their issue.
+For each changed behavior, describe the required app state or test data, the actions a person could take, and the expected result. Link or name the automated tests to add or update and identify any steps a person needs to perform. For checks reserved for later integration or cutover, link their issue.

@@ -1,0 +1,21 @@
+version: 1
+
+source_precedence:
+  - work_item
+  - work_item_links
+  - project_authoritative_sources
+  - repository_documentation
+
+default_project: template
+
+projects:
+  template:
+    notes: Use for this standalone template. Replace this mapping when adopting the workflow.
+    repository:
+      authoritative_sources:
+        - name: Accepted requirements
+          category: requirements
+          path: docs/REQUIREMENTS.md
+        - name: Use cases
+          category: requirements
+          path: docs/USE_CASES.md

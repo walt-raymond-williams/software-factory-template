@@ -6,7 +6,11 @@ Summarize what changed and how it satisfies the linked issue.
 
 ## Verification
 
-Summarize the automated checks and their results, and link the CI run when available. For frontend changes, embed Playwright screenshots of the relevant states here. Flag any failed or unavailable check and the action or decision needed. Link any follow-up or cutover check.
+Link the human-readable scenarios and the automated tests added or updated. Summarize the checks and manual verification for this revision and link the CI run and test output when available. For frontend changes, embed Playwright screenshots of the relevant states here. Link any follow-up or cutover check.
+
+## Draft handoff
+
+If validation is incomplete, list each failed or unavailable check, what was expected, what happened, and what you tried. Record whether the run reached its time or retry limit. Name the person needed and ask the specific questions they need to answer so work can resume.
 
 ## Review
 
