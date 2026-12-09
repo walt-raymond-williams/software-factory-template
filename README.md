@@ -31,6 +31,8 @@ Maintain the playbooks through normal pull requests. For routine Markdown confli
 
 ## Find your starting point
 
+Use the [project profile template](docs/templates/project-profile.md) to document the project-specific setup, verification commands, and local data a fresh checkout needs. If an existing guide already covers those details, link it from `AGENTS.md`.
+
 | Record | Use it for |
 | --- | --- |
 | [Requirements](docs/REQUIREMENTS.md) | Accepted outcomes and criteria that apply across implementation work |
