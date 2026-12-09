@@ -30,7 +30,7 @@ A short decision record links US-001 and #12 and explains why the export reuses 
 
 ## Implementation and recovery
 
-A worker claims #12, changes its label to `in-progress`, and records the branch `issue-12-filtered-export` in a comment. The issue identifies `main` as the intended landing branch. The worker implements the export and leaves a handoff when the session ends.
+A worker claims #12, changes its label to `in-progress`, and records the branch `issue-12-filtered-export` in a comment. Before editing, the worker refreshes the issue and confirms it is open, `in-progress` is its only status label, and they are the sole assignee with no competing claim. The issue identifies `main` as the intended landing branch. The worker implements the export, keeps #12 `in-progress`, and leaves a handoff when the session ends.
 
 > Export uses the shared filter. The single-page fixture passed. Code and test changes are committed on the task branch. Next, add the across-pages fixture and rerun the export tests.
 
