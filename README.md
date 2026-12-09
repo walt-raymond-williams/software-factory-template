@@ -2,6 +2,12 @@
 
 A GitHub-based workflow for turning user stories into scoped issues, verified changes, and reviewed releases. People and agents follow the same Markdown playbooks.
 
+## Where it came from
+
+This template grew out of personal software projects. Sunny Town HQ used GitHub issues, an integration branch, and a readiness review to bring several pieces of a game feature into one verified pull request. MEK RPG documented how to resume development across sessions by checking the issue, handoff, and branch before choosing the next action. The template brings those practices into a workflow other repositories can adopt. [Sunny Town HQ PR #58](https://github.com/walt-raymond-williams/sunny-town-hq/pull/58) · [MEK RPG recovery workflow](https://github.com/walt-raymond-williams/mek-rpg/blob/6bfed30ae2f568eed8ebb86f9bb0b4b7e2da66e7/docs/current/GITHUB_ISSUE_WORKFLOW.md#autonomous-issue-drain-and-compaction-continuity)
+
+For a shareable case for committing and maintaining the workflow in a team repository, see the [adoption proposal](PROPOSAL.md).
+
 ## Set up the pilot review rules
 
 Name the branches where the team integrates or releases changes, such as `development` or `main`. Configure those branches to require a pull request, human approval, and the project's required automated checks. Identify the repository owners who can merge approved changes or delegate the merge to an agent. Apply your project's rules to work within feature branches. See the [code review workflow](docs/workflows/code-review.md) for the pilot rules.
@@ -15,9 +21,11 @@ Name the branches where the team integrates or releases changes, such as `develo
 
 ## Adopt the workflow in an existing project
 
-Ask an agent to inspect your repository instructions, planning docs, tracker, and review rules, then propose an adoption map. The map should identify where requirements, use cases, plans, decisions, and execution status already live. It should also identify the shared branches, authorized repository owners, and checks that govern delivery. Review the map, point your existing `AGENTS.md` to the relevant playbooks, and pilot the workflow with one real issue.
+Ask an agent to inspect your repository instructions, planning docs, tracker, and review rules, then propose an adoption map. The map should identify where requirements, use cases, plans, decisions, and execution status already live. It should also identify the shared branches, authorized repository owners, and checks that govern delivery. Review the map, point `AGENTS.md` to the relevant playbooks, and commit the team’s version through its usual pull request process.
 
 Keep authoritative records in their current homes and link to them. Where a team already uses equivalent issue statuses, handoffs, or review rules, map those conventions in the issue and review playbooks.
+
+Maintain the playbooks through normal pull requests. For routine Markdown conflicts, have an agent reconcile both edits, check the links and instructions, and summarize the resolution for review. If the edits disagree on a team rule and the intended rule is unclear, have the reviewer settle it in the PR.
 
 ## Find your starting point
 
