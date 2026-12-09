@@ -10,4 +10,4 @@ Summarize the automated checks and their results, and link the CI run when avail
 
 ## Review
 
-Name the human responsible for review and call out areas that need attention. Record the approval and any designated reviewer's acceptance of equivalent evidence for an unavailable check.
+Name the human responsible for review and call out areas that need attention. Record the approval and any designated reviewer's acceptance of equivalent evidence for an unavailable check. For a delegated merge, record the owner's authorization, the approved head commit, and the target branch here or in the merge commit.
