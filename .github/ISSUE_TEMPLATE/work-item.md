@@ -12,7 +12,7 @@ Describe what should change and why. Link the story, use case, defect, or decisi
 
 ## Scope and context
 
-List the expected deliverable, relevant files or handoff, and any known scope limits.
+List the expected deliverable, relevant files or references, and any known scope limits. Keep scope and acceptance criteria current here and use a `Task notes` comment for progress, decisions, and handoffs.
 
 ## Dependencies and target
 
