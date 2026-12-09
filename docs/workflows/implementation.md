@@ -5,7 +5,7 @@ Use this for a claimed issue. Start with the issue and comments, linked requirem
 1. Confirm the intended branch, check `git status --short --branch`, and inspect relevant files and existing tests.
 2. Confirm the deliverable, acceptance criteria, verification, and any required approvals. Raise conflicting instructions or unclear scope in the issue.
 3. Make the smallest coherent change that satisfies the issue. Update durable docs when accepted requirements, behavior, or design rationale changes. Capture separate work in a linked follow-up.
-4. Run the [testing workflow](testing.md). Prepare the PR using the [PR template](../../.github/PULL_REQUEST_TEMPLATE.md), or record the commit when the repository permits direct landing. Hand off to [code review](code-review.md).
+4. Run the [testing workflow](testing.md). For a change entering a shared development or release branch, open a PR using the [PR template](../../.github/PULL_REQUEST_TEMPLATE.md) even if a check fails or is unavailable. Flag the check and its result, identify the human responsible for review, and hand off to [code review](code-review.md). Follow the repository's rules for work within feature branches.
 
 ## Resume interrupted work
 

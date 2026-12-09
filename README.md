@@ -2,6 +2,10 @@
 
 A GitHub-based workflow for turning user stories into scoped issues, verified changes, and reviewed releases. People and agents follow the same Markdown playbooks.
 
+## Set up the pilot review rules
+
+Name the branches where the team integrates or releases changes, such as `development` or `main`. Configure those branches to require a pull request, human approval, and the project's required automated checks. Identify the repository owners who can merge approved changes. Apply your project's rules to work within feature branches. See the [code review workflow](docs/workflows/code-review.md) for the pilot rules.
+
 ## Start a new project
 
 1. Copy the scaffold into your repository and enable GitHub Issues.
@@ -11,7 +15,7 @@ A GitHub-based workflow for turning user stories into scoped issues, verified ch
 
 ## Adopt the workflow in an existing project
 
-Ask an agent to inspect your repository instructions, planning docs, tracker, and review rules, then propose an adoption map. The map should identify where requirements, use cases, plans, decisions, and execution status already live. It should also identify the branch and checks that govern delivery. Review the map, point your existing `AGENTS.md` to the relevant playbooks, and pilot the workflow with one real issue.
+Ask an agent to inspect your repository instructions, planning docs, tracker, and review rules, then propose an adoption map. The map should identify where requirements, use cases, plans, decisions, and execution status already live. It should also identify the shared branches, authorized repository owners, and checks that govern delivery. Review the map, point your existing `AGENTS.md` to the relevant playbooks, and pilot the workflow with one real issue.
 
 Keep authoritative records in their current homes and link to them. Where a team already uses equivalent issue statuses, handoffs, or review rules, map those conventions in the issue and review playbooks.
 

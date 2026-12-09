@@ -38,8 +38,10 @@ A second agent reads #12 and that comment, checks the assignee and branch, inspe
 
 ## Verification, review, and close-out
 
-For #12, the recorded fixture test confirms that all matching rows appear across pages, with no excluded rows. The test compares the full set of exported task IDs with the expected set. The worker opens PR #21 with `Refs #12` and links the results.
+For #12, the recorded fixture test confirms that all matching rows appear across pages, with no excluded rows. The test compares the full set of exported task IDs with the expected set. The worker opens PR #21 with `Refs #12`, summarizes the result, and links the CI run.
 
-The ticket requires an owner to review the CSV contract. While that approval is pending, #12 stays open with `in-progress`; the PR names the next reviewer. The reviewer checks that the same filter logic drives both views and approves the PR. Once #21 lands, the worker posts the merged PR and verification in #12, removes the status label, and closes the issue. The planner then moves #13 from `blocked` to `ready`.
+The ticket requires an owner to review the CSV contract. While that approval is pending, #12 stays open with `in-progress` and the PR names the reviewer. The owner checks that the same filter logic drives both views, reviews the test result, and approves the PR. An authorized repository owner merges #21 into `main`, posts the merged PR and verification in #12, removes the status label, and closes the issue. The planner then moves #13 from `blocked` to `ready`.
 
-The #13 worker verifies a successful download and the zero-results case in the interface. After its change lands and #13 closes, the planner confirms the full UC-001 flow and records delivery in the roadmap update. See [testing](../docs/workflows/testing.md) and [code review](../docs/workflows/code-review.md).
+The #13 worker adds Playwright tests for a successful download and the zero-results case. The worker opens PR #22 with `Refs #13` and flags that the zero-results test failed because **Export** was still enabled. After fixing it, the worker updates the PR with the passing CI run and embeds screenshots of the enabled export control and the empty state with the disabled control and explanation.
+
+A human reviewer checks the results and screenshots against UC-001 and approves the PR. An authorized repository owner merges #22 into `main` and closes #13 with the evidence. The planner records delivery in the roadmap update. See [testing](../docs/workflows/testing.md) and [code review](../docs/workflows/code-review.md).

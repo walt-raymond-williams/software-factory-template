@@ -6,8 +6,8 @@ Summarize what changed and how it satisfies the linked issue.
 
 ## Verification
 
-Record the commands or scenarios run and their results. Link any follow-up or cutover check.
+Summarize the automated checks and their results, and link the CI run when available. For frontend changes, embed Playwright screenshots of the relevant states here. Flag any failed or unavailable check and the action or decision needed. Link any follow-up or cutover check.
 
 ## Review
 
-Call out areas that need attention, relevant decisions, and any required owner approval. Record the review outcome on the PR.
+Name the human responsible for review and call out areas that need attention. Record the approval and any designated reviewer's acceptance of equivalent evidence for an unavailable check.

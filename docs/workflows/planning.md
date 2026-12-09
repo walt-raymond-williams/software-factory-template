@@ -8,3 +8,5 @@ Use this when prioritizing an outcome or breaking it into work that can be assig
 4. Turn actionable slices into [GitHub issues](issues.md). For each, specify scope, acceptance criteria, dependencies, expected verification, target branch, and any required owner sign-off. Link the issue from the roadmap entry.
 
 For broad work, name the integration branch in the epic and child issues. Make the final review and any release or cutover checks visible on the epic or a dedicated issue.
+
+When the outcome includes a production release, name the release owner and link the project's deployment, verification, and rollback procedures from the epic or release issue.
