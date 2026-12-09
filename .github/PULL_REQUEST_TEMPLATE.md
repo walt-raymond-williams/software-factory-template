@@ -2,7 +2,7 @@
 
 Refs #
 
-Summarize what changed and how it satisfies the linked issue.
+Summarize what changed and how it satisfies the linked issue. Link the issue's current `Task notes` comment.
 
 ## Verification
 

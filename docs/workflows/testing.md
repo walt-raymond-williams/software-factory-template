@@ -7,4 +7,4 @@ Use this when planning verification, checking an implementation, or assessing wh
 3. Configure CI to run the project's automated suite when a PR opens and whenever its head changes, including for draft PRs. Report which checks passed, failed, or could not run, with links to the run and test output. Require passing checks for the current PR head before merge, subject to the documented [review procedure for an unavailable check](code-review.md).
 4. In the PR, link the scenarios and tests that cover the acceptance criteria. Record commands, results, relevant environment details, and any manual verification. Embed relevant screenshots directly in the PR description. Use the [draft handoff procedure](implementation.md#when-verification-cannot-finish) for incomplete validation. A check explicitly reserved for cutover stays with that cutover issue.
 
-When the feature-branch workflow uses an issue as the handoff, record the evidence there.
+Summarize the latest verification in the issue's [task notes](issues.md#task-notes) and link the detailed evidence. When there is no PR, link the CI run or record the evidence on the issue itself.
