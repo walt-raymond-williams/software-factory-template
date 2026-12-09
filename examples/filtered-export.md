@@ -28,20 +28,29 @@ Put **Share a filtered task snapshot** in **Now** and link US-001 and UC-001. Sp
 
 A short decision record links US-001 and #12 and explains why the export reuses the existing filtering logic. The decision keeps list and export results consistent as filters evolve.
 
+The issues record two scenarios that a person can follow and the automated tests can check.
+
+1. Load tasks with known IDs, including matching tasks on two pages and at least one nonmatching task. Apply the filter and download the CSV. Verify that the exported IDs are exactly the matching IDs from both pages. Automate this with a fixture test for #12 and cover the download in Playwright for #13.
+2. Apply a filter that matches no tasks. Verify that Export is disabled and the view shows “No matching tasks to export.” Automate this with a Playwright test for #13.
+
 ## Implementation and recovery
 
 A worker claims #12, changes its label to `in-progress`, and records the branch `issue-12-filtered-export` in a comment. Before editing, the worker refreshes the issue and confirms it is open, `in-progress` is its only status label, and they are the sole assignee with no competing claim. The issue identifies `main` as the intended landing branch. The worker implements the export, keeps #12 `in-progress`, and leaves a handoff when the session ends.
 
 > Export uses the shared filter. The single-page fixture passed. Code and test changes are committed on the task branch. Next, add the across-pages fixture and rerun the export tests.
 
-A second agent reads #12 and that comment, checks the assignee and branch, inspects the working tree and the last commit, and compares the recorded result with the criteria. With ownership confirmed, the agent adds the across-pages fixture and completes verification. #13 stays blocked until #12 lands.
+A second agent reads #12 and that comment, checks the assignee and branch, inspects the working tree and the last commit, and compares the recorded result with the criteria. With ownership confirmed, the agent adds the across-pages fixture test and sees it fail because the export only includes the first page. The agent fixes the export and reruns the fixture and regression suite. #13 stays blocked until #12 lands.
 
 ## Verification, review, and close-out
 
-For #12, the recorded fixture test confirms that all matching rows appear across pages, with no excluded rows. The test compares the full set of exported task IDs with the expected set. The worker opens PR #21 with `Refs #12`, summarizes the result, and links the CI run.
+For #12, the recorded fixture test confirms that all matching rows appear across pages, with no excluded rows. The test compares the full set of exported task IDs with the expected set. The worker opens draft PR #21 with `Refs #12`, summarizes the result, and links the CI run. Once the checks pass for the current revision, the worker marks the PR ready for review.
 
 The ticket requires an owner to review the CSV contract. While that approval is pending, #12 stays open with `in-progress` and the PR names the reviewer. The owner checks that the same filter logic drives both views, reviews the test result, and approves the PR. An authorized repository owner merges #21 into `main`, posts the merged PR and verification in #12, removes the status label, and closes the issue. The planner then moves #13 from `blocked` to `ready`.
 
-The #13 worker adds Playwright tests for a successful download and the zero-results case. The worker opens PR #22 with `Refs #13` and flags that the zero-results test failed because **Export** was still enabled. After fixing it, the worker updates the PR with the passing CI run and embeds screenshots of the enabled export control and the empty state with the disabled control and explanation.
+The #13 worker runs in a container and starts with Playwright tests for a successful download and the zero-results case. At the end of the run budget, the download passes and the zero-results scenario still fails. The worker pushes the partial change and opens draft PR #22 with `Refs #13`. CI keeps the failing check visible and reports the time limit and test output in the run summary. The draft links that run and asks the maintainer for a decision.
+
+> The zero-results test expected Export to be disabled. It is still enabled, although the empty-state message appears. I tried using the current page's row count, which also disables export on an empty page when matching rows exist on other pages. Which API field should the control use for the total matching count across pages?
+
+After the maintainer answers, the worker updates the same draft PR and reruns verification. The worker links the passing CI run, embeds screenshots of the enabled control and the empty state, and marks the PR ready for review.
 
 A human reviewer checks the results and screenshots against UC-001 and approves the PR. An authorized repository owner asks the agent to merge the approved revision of #22 into `main`. The agent records the delegation in the PR, confirms the head commit, target branch, and required checks, and merges. The repository owner closes #13 with the evidence. The planner records delivery in the roadmap update. See [testing](../docs/workflows/testing.md) and [code review](../docs/workflows/code-review.md).

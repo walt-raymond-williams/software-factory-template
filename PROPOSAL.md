@@ -6,6 +6,7 @@ This template grew out of personal software projects, including Sunny Town HQ an
 
 - A short `AGENTS.md` that points people and agents to the right guidance for planning, implementation, verification, and review.
 - Playbooks tailored to the repository. They say where work is tracked, what a handoff should capture, which checks to run, and what evidence belongs in a pull request.
+- A source registry for the shared review skill. This template uses GitHub Issues and repository Markdown. Adopters can configure the sources their project uses and give the reviewer authorized read access. [Source registry](.agents/review-sources.yaml)
 - Instructions for the project’s issue tracker and code host. Use the project’s access rules to spell out what agents may read, what they may update, and which actions need a person’s approval.
 
 ## How to maintain it

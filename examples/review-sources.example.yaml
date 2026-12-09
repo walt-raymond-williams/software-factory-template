@@ -1,0 +1,39 @@
+# Fictional routing examples. Replace these mappings in a consuming repository.
+version: 1
+
+source_precedence:
+  - work_item
+  - work_item_links
+  - project_authoritative_sources
+  - repository_documentation
+
+projects:
+  example_project:
+    match:
+      path_prefixes:
+        - src/example/
+    notes: Use interface contracts for changes to exported file formats.
+    jira:
+      project_key: EXAMPLE
+      site_url: https://jira.example.invalid
+    confluence:
+      site_url: https://confluence.example.invalid
+      authoritative_sources:
+        - name: Product requirements index
+          category: requirements
+          url: https://confluence.example.invalid/pages/product-requirements
+        - name: CSV interface contract
+          category: interface_contracts
+          page_id: '1002'
+        - name: Operations guide
+          category: operations
+          url: https://confluence.example.invalid/pages/operations
+  example_tools:
+    match:
+      path_prefixes:
+        - tools/example/
+    repository:
+      authoritative_sources:
+        - name: Repository requirements
+          category: requirements
+          path: docs/REQUIREMENTS.md
