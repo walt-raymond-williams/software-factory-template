@@ -4,7 +4,7 @@ A GitHub-based workflow for turning user stories into scoped issues, verified ch
 
 ## Set up the pilot review rules
 
-Name the branches where the team integrates or releases changes, such as `development` or `main`. Configure those branches to require a pull request, human approval, and the project's required automated checks. Identify the repository owners who can merge approved changes. Apply your project's rules to work within feature branches. See the [code review workflow](docs/workflows/code-review.md) for the pilot rules.
+Name the branches where the team integrates or releases changes, such as `development` or `main`. Configure those branches to require a pull request, human approval, and the project's required automated checks. Identify the repository owners who can merge approved changes or delegate the merge to an agent. Apply your project's rules to work within feature branches. See the [code review workflow](docs/workflows/code-review.md) for the pilot rules.
 
 ## Start a new project
 
